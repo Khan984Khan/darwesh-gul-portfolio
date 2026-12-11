@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Darwesh Gul — CNC Programmer & Draftsman</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --white: #ffffff;
+    --off-white: #f7f6f4;
+    --light: #efefed;
+    --mid: #c8c4bc;
+    --text-light: #9a9590;
+    --text: #3a3733;
+    --text-dark: #1a1917;
+    --accent: #b8956a;
+    --accent-light: #f0e8dc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--text-dark); letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-light);
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 64px;
+  }
+  .hero-left {
+    background: var(--off-white);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px 80px 80px;
+  }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    border: 1px solid var(--accent); padding: 6px 14px;
+    margin-bottom: 32px; width: fit-content;
+  }
+  .hero-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 700; line-height: 1.1;
+    color: var(--text-dark); margin-bottom: 8px;
+  }
+  .hero-title {
+    font-size: 14px; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--text-light);
+    margin-bottom: 28px;
+  }
+  .hero-desc {
+    font-size: 15px; line-height: 1.75; color: var(--text);
+    max-width: 420px; margin-bottom: 40px; font-weight: 300;
+  }
+  .hero-stats {
+    display: flex; gap: 40px; margin-bottom: 44px;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--text-dark);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; color: var(--text-light); letter-spacing: 0.08em;
+    text-transform: uppercase; margin-top: 4px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--text-dark); color: white;
+    padding: 14px 32px; text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: background 0.2s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent); }
+  .btn-outline {
+    border: 1px solid var(--text-dark); color: var(--text-dark);
+    padding: 14px 32px; text-decoration: none;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; transition: all 0.2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--text-dark); color: white; }
+
+  .hero-right {
+    background: var(--text-dark);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 80px 48px; position: relative; overflow: hidden;
+  }
+  .hero-right::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(184,149,106,0.15) 0%, transparent 70%);
+  }
+  .hero-visual {
+    width: 100%; max-width: 340px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    position: relative; z-index: 1;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 24px 20px;
+  }
+  .hero-card-icon { font-size: 28px; margin-bottom: 12px; }
+  .hero-card-title {
+    font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--mid); margin-bottom: 4px;
+  }
+  .hero-card-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: white; font-weight: 600;
+  }
+  .hero-card.wide { grid-column: 1 / -1; }
+  .location-tag {
+    position: absolute; bottom: 40px; right: 48px;
+    font-size: 12px; color: var(--text-light); letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .location-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent); animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 96px 80px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 12px; font-weight: 500;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px); font-weight: 700;
+    color: var(--text-dark); margin-bottom: 16px;
+  }
+  .section-line {
+    width: 48px; height: 2px; background: var(--accent); margin-bottom: 48px;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--off-white); }
+  .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+  .skill-group {
+    background: white; padding: 36px 28px;
+  }
+  .skill-group-title {
+    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px; font-weight: 500;
+  }
+  .skill-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13.5px; color: var(--text); margin-bottom: 12px; font-weight: 400;
+  }
+  .skill-dot {
+    width: 4px; height: 4px; border-radius: 50%;
+    background: var(--mid); flex-shrink: 0;
+  }
+
+  /* EXPERIENCE */
+  #experience { background: white; }
+  .exp-grid { display: grid; grid-template-columns: 280px 1fr; gap: 0; }
+  .exp-sidebar { border-right: 1px solid var(--light); padding-right: 48px; }
+  .exp-nav-item {
+    padding: 20px 0; border-bottom: 1px solid var(--light);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .exp-nav-item.active .exp-nav-company { color: var(--accent); }
+  .exp-nav-item.active .exp-nav-line { background: var(--accent); }
+  .exp-nav-line { width: 32px; height: 2px; background: var(--light); margin-bottom: 12px; transition: background 0.2s; }
+  .exp-nav-company { font-size: 13px; font-weight: 500; color: var(--text-dark); margin-bottom: 4px; }
+  .exp-nav-period { font-size: 11px; color: var(--text-light); letter-spacing: 0.06em; }
+
+  .exp-content { padding-left: 56px; }
+  .exp-panel { display: none; }
+  .exp-panel.active { display: block; }
+  .exp-role {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 600; color: var(--text-dark); margin-bottom: 4px;
+  }
+  .exp-company-loc {
+    font-size: 13px; color: var(--accent); margin-bottom: 8px; font-weight: 500;
+  }
+  .exp-period { font-size: 12px; color: var(--text-light); letter-spacing: 0.06em; margin-bottom: 28px; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    font-size: 14px; color: var(--text); line-height: 1.7;
+    padding: 8px 0 8px 20px; border-bottom: 1px solid var(--light);
+    position: relative; font-weight: 300;
+  }
+  .exp-bullets li::before {
+    content: '—'; position: absolute; left: 0; color: var(--accent);
+    font-size: 12px;
+  }
+
+  /* MACHINES */
+  #machines { background: var(--text-dark); padding: 80px; }
+  #machines .section-title { color: white; }
+  #machines .section-label { color: var(--accent); }
+  .machines-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 48px; }
+  .machine-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 32px 28px; transition: all 0.3s;
+  }
+  .machine-card:hover {
+    background: rgba(184,149,106,0.1);
+    border-color: rgba(184,149,106,0.3);
+  }
+  .machine-icon { font-size: 32px; margin-bottom: 16px; }
+  .machine-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px; color: white; font-weight: 600; margin-bottom: 8px;
+  }
+  .machine-desc { font-size: 12.5px; color: var(--mid); line-height: 1.6; font-weight: 300; }
+
+  /* JOINERY */
+  #joinery { background: var(--off-white); }
+  .joinery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .joinery-card {
+    background: white; padding: 36px 28px;
+    border-bottom: 3px solid transparent; transition: border-color 0.3s;
+  }
+  .joinery-card:hover { border-bottom-color: var(--accent); }
+  .joinery-icon { font-size: 36px; margin-bottom: 16px; }
+  .joinery-title { font-size: 14px; font-weight: 600; color: var(--text-dark); margin-bottom: 8px; }
+  .joinery-desc { font-size: 13px; color: var(--text-light); line-height: 1.6; font-weight: 300; }
+
+  /* CONTACT */
+  #contact { background: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-info { }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 20px;
+    padding: 24px 0; border-bottom: 1px solid var(--light);
+  }
+  .contact-icon {
+    width: 40px; height: 40px; background: var(--accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-light); margin-bottom: 4px; }
+  .contact-val { font-size: 14px; color: var(--text-dark); font-weight: 500; }
+  .contact-val a { color: var(--accent); text-decoration: none; }
+
+  .contact-form-side { }
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; color: var(--text-dark); margin-bottom: 24px;
+  }
+  .form-group { margin-bottom: 20px; }
+  .form-group input, .form-group textarea {
+    width: 100%; padding: 14px 16px;
+    border: 1px solid var(--light); background: var(--off-white);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text);
+    outline: none; transition: border-color 0.2s; resize: none;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { height: 120px; }
+  .form-submit {
+    background: var(--text-dark); color: white;
+    padding: 14px 36px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; transition: background 0.2s; width: 100%;
+  }
+  .form-submit:hover { background: var(--accent); }
+  .form-note { font-size: 12px; color: var(--text-light); margin-top: 10px; text-align: center; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text-dark); color: var(--mid);
+    padding: 32px 80px; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-name {
+    font-family: 'Playfair Display', serif; color: white; font-size: 16px;
+  }
+  .footer-copy { font-size: 12px; color: var(--text-light); }
+
+  .hero-photo-wrap {
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-bottom: 28px;
+    border: 3px solid var(--accent);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+  .hero-photo {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center top;
+  }
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 0 24px; }
+    .nav-links { gap: 20px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 32px; }
+    section { padding: 60px 32px; }
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .exp-grid { grid-template-columns: 1fr; }
+    .exp-sidebar { border-right: none; border-bottom: 1px solid var(--light); padding-right: 0; padding-bottom: 32px; margin-bottom: 32px; }
+    .exp-content { padding-left: 0; }
+    .machines-grid { grid-template-columns: 1fr 1fr; }
+    .joinery-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px 32px; }
+    #machines { padding: 60px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Darwesh Gul</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#machines">Machines</a></li>
+    <li><a href="#joinery">Expertise</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-photo-wrap"><img src="data:image/jpeg;base64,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" class="hero-photo" alt="Darwesh Gul"/></div>
+    <div class="hero-tag">Available for Hire · Qatar</div>
+    <h1 class="hero-name">Darwesh<br/>Gul</h1>
+    <p class="hero-title">Draftsman · CNC Programmer · Production Coordinator</p>
+    <p class="hero-desc">7+ years delivering precision joinery across UAE, Saudi Arabia & Qatar — from AutoCAD shop drawings to multi-platform CNC programming and production team leadership.</p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">35</div>
+        <div class="stat-label">Units / Month</div>
+      </div>
+      <div>
+        <div class="stat-num">15%</div>
+        <div class="stat-label">Waste Reduction</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Hire Me</a>
+      <a href="#experience" class="btn-outline">View Experience</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-icon">🏭</div>
+        <div class="hero-card-title">CNC Machines</div>
+        <div class="hero-card-val">6 Platforms</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">✏️</div>
+        <div class="hero-card-title">AutoCAD</div>
+        <div class="hero-card-val">2D Expert</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">🪵</div>
+        <div class="hero-card-title">Joinery Types</div>
+        <div class="hero-card-val">6 Categories</div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-icon">👷</div>
+        <div class="hero-card-title">Team Size Led</div>
+        <div class="hero-card-val">5–10 Staff</div>
+      </div>
+      <div class="hero-card wide">
+        <div class="hero-card-icon">📍</div>
+        <div class="hero-card-title">Currently Based In</div>
+        <div class="hero-card-val">Doha, Qatar</div>
+      </div>
+    </div>
+    <div class="location-tag">
+      <div class="location-dot"></div>
+      Available · Company Visa
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">What I Do</div>
+  <h2 class="section-title">Skills & Expertise</h2>
+  <div class="section-line"></div>
+  <div class="skills-grid fade-in">
+    <div class="skill-group">
+      <div class="skill-group-title">Drafting Skills</div>
+      <div class="skill-item"><span class="skill-dot"></span>AutoCAD 2D Drafting</div>
+      <div class="skill-item"><span class="skill-dot"></span>Shop Drawing Preparation</div>
+      <div class="skill-item"><span class="skill-dot"></span>Blueprint Reading</div>
+      <div class="skill-item"><span class="skill-dot"></span>Elevation & Section Drawings</div>
+      <div class="skill-item"><span class="skill-dot"></span>Kitchen & Wardrobe Layouts</div>
+      <div class="skill-item"><span class="skill-dot"></span>Material Take-Off (MTO)</div>
+      <div class="skill-item"><span class="skill-dot"></span>SketchUp 3D Modeling</div>
+      <div class="skill-item"><span class="skill-dot"></span>Technical Detail Drawings</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">CNC Machines</div>
+      <div class="skill-item"><span class="skill-dot"></span>Gannomat Protect 571</div>
+      <div class="skill-item"><span class="skill-dot"></span>SCM Morbidelli CX100R</div>
+      <div class="skill-item"><span class="skill-dot"></span>SCM Maestro CNC Editor</div>
+      <div class="skill-item"><span class="skill-dot"></span>Nanxing NCB612D</div>
+      <div class="skill-item"><span class="skill-dot"></span>SCM Gabbini S95 Bim Saw</div>
+      <div class="skill-item"><span class="skill-dot"></span>Felder Format4 Kappa</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Production Skills</div>
+      <div class="skill-item"><span class="skill-dot"></span>Cutlist Preparation & Optimization</div>
+      <div class="skill-item"><span class="skill-dot"></span>CAD/CAM Workflow</div>
+      <div class="skill-item"><span class="skill-dot"></span>CNC Setup & Tooling</div>
+      <div class="skill-item"><span class="skill-dot"></span>Production Coordination</div>
+      <div class="skill-item"><span class="skill-dot"></span>Quality Control</div>
+      <div class="skill-item"><span class="skill-dot"></span>Team Training</div>
+      <div class="skill-item"><span class="skill-dot"></span>Waste Optimization</div>
+      <div class="skill-item"><span class="skill-dot"></span>Microsoft Word & Excel</div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Languages</div>
+      <div class="skill-item"><span class="skill-dot"></span>English — Professional</div>
+      <div class="skill-item"><span class="skill-dot"></span>Urdu — Native</div>
+      <div class="skill-item"><span class="skill-dot"></span>Pushto — Native</div>
+      <div class="skill-item"><span class="skill-dot"></span>Arabic — Beginner</div>
+      <br/>
+      <div class="skill-group-title" style="margin-top:8px">Education</div>
+      <div class="skill-item"><span class="skill-dot"></span>Technical Certificate</div>
+      <div class="skill-item"><span class="skill-dot"></span>Woodworking — Peshawar</div>
+      <div class="skill-item"><span class="skill-dot"></span>Pak German Centre 2013–15</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Career Journey</div>
+  <h2 class="section-title">Work Experience</h2>
+  <div class="section-line"></div>
+  <div class="exp-grid fade-in">
+    <div class="exp-sidebar">
+      <div class="exp-nav-item active" onclick="showExp(0, this)">
+        <div class="exp-nav-line"></div>
+        <div class="exp-nav-company">Al Ghanim Kitchen & Closet</div>
+        <div class="exp-nav-period">Jun 2025 – Present</div>
+      </div>
+      <div class="exp-nav-item" onclick="showExp(1, this)">
+        <div class="exp-nav-line"></div>
+        <div class="exp-nav-company">DeKart.sa</div>
+        <div class="exp-nav-period">Feb 2024 – Mar 2025</div>
+      </div>
+      <div class="exp-nav-item" onclick="showExp(2, this)">
+        <div class="exp-nav-line"></div>
+        <div class="exp-nav-company">QAF Closet & Kitchen</div>
+        <div class="exp-nav-period">Mar 2018 – Nov 2023</div>
+      </div>
+    </div>
+    <div class="exp-content">
+      <div class="exp-panel active" id="exp-0">
+        <div class="exp-role">Draftsman / CNC Programmer / Production Coordinator</div>
+        <div class="exp-company-loc">Al Ghanim For Kitchen and Closet · Qatar</div>
+        <div class="exp-period">JUNE 2025 – PRESENT</div>
+        <ul class="exp-bullets">
+          <li>Prepare detailed AutoCAD 2D shop drawings, elevations, and production layouts for 20–35 joinery units per month</li>
+          <li>Interpret client and architectural drawings to produce accurate, fabrication-ready technical documents</li>
+          <li>Operated Felder Format4 Kappa Automatic Classic Bim saw for precise panel cutting during production setup</li>
+          <li>Program and operate Nanxing NCB612D CNC machining centre for boring, routing, and processing of joinery components</li>
+          <li>Generate optimized cutting lists reducing board waste by up to 15%, cutting material costs across all product lines</li>
+          <li>Coordinate a team of 6–8 CNC operators, assemblers, and QC staff to maintain output quality</li>
+          <li>Train and onboard new production staff, reducing machine setup errors by standardizing operator procedures</li>
+        </ul>
+      </div>
+      <div class="exp-panel" id="exp-1">
+        <div class="exp-role">CNC Programmer / Production Assistant</div>
+        <div class="exp-company-loc">DeKart.sa · Riyadh, Saudi Arabia</div>
+        <div class="exp-period">FEBRUARY 2024 – MARCH 2025</div>
+        <ul class="exp-bullets">
+          <li>Programmed and operated SCM Morbidelli CX100R using SCM Maestro Editor, producing 150–200 precision components per week</li>
+          <li>Operated SCM Gabbini S95 Bim saw for accurate panel sizing and nesting optimization</li>
+          <li>Produced optimized CNC cutting programs reducing material waste by approximately 12%</li>
+          <li>Assisted production manager with daily scheduling, job sequencing, and floor-level execution</li>
+          <li>Maintained CNC machine settings, performed tooling changes, and carried out routine preventive maintenance</li>
+        </ul>
+      </div>
+      <div class="exp-panel" id="exp-2">
+        <div class="exp-role">CNC Programmer & Operator</div>
+        <div class="exp-company-loc">QAF Closet & Kitchen · Al Ain, UAE</div>
+        <div class="exp-period">MARCH 2018 – NOVEMBER 2023</div>
+        <ul class="exp-bullets">
+          <li>Progressed from Wood Boring Machine Operator to fully independent CNC Programmer on the Gannomat Protect 571</li>
+          <li>Programmed and operated Gannomat Protect 571 CNC to produce 100+ components per day across 5+ years</li>
+          <li>Prepared and optimized cutlists for 25–40 projects per month, achieving material utilization above 90%</li>
+          <li>Set up Gannomat Protect 571 including tooling changes, datum setting, and program verification</li>
+          <li>Monitored machining quality, checked component dimensions against drawings, and flagged non-conformities</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MACHINES -->
+<section id="machines">
+  <div class="section-label">Technical Proficiency</div>
+  <h2 class="section-title">CNC Machines & Equipment</h2>
+  <div class="section-line"></div>
+  <div class="machines-grid fade-in">
+    <div class="machine-card">
+      <div class="machine-icon">⚙️</div>
+      <div class="machine-name">Gannomat Protect 571</div>
+      <div class="machine-desc">CNC Boring & Routing machine. 5+ years expert-level programming and operation for closet systems and cabinet joinery.</div>
+    </div>
+    <div class="machine-card">
+      <div class="machine-icon">🔩</div>
+      <div class="machine-name">SCM Morbidelli CX100R</div>
+      <div class="machine-desc">High-precision CNC machining centre programmed via SCM Maestro Editor. 150–200 components per week output.</div>
+    </div>
+    <div class="machine-card">
+      <div class="machine-icon">🪚</div>
+      <div class="machine-name">Nanxing NCB612D</div>
+      <div class="machine-desc">CNC machining centre for boring, routing, and processing cabinet and joinery components.</div>
+    </div>
+    <div class="machine-card">
+      <div class="machine-icon">📐</div>
+      <div class="machine-name">SCM Gabbini S95</div>
+      <div class="machine-desc">Bim saw panel saw for accurate panel sizing and nesting optimization across all joinery product types.</div>
+    </div>
+    <div class="machine-card">
+      <div class="machine-icon">🔧</div>
+      <div class="machine-name">Felder Format4 Kappa</div>
+      <div class="machine-desc">Automatic Classic Bim saw for precise panel cutting and sizing during high-volume production runs.</div>
+    </div>
+    <div class="machine-card">
+      <div class="machine-icon">🖥️</div>
+      <div class="machine-name">AutoCAD 2D</div>
+      <div class="machine-desc">Expert-level shop drawing preparation, elevations, sections, and fabrication-ready technical documentation.</div>
+    </div>
+  </div>
+</section>
+
+<!-- JOINERY EXPERTISE -->
+<section id="joinery">
+  <div class="section-label">Project Types</div>
+  <h2 class="section-title">Joinery Expertise</h2>
+  <div class="section-line"></div>
+  <div class="joinery-grid fade-in">
+    <div class="joinery-card">
+      <div class="joinery-icon">🍳</div>
+      <div class="joinery-title">Kitchen Cabinets & Units</div>
+      <div class="joinery-desc">Full kitchen production from shop drawing to finished units — base cabinets, wall cabinets, and custom configurations.</div>
+    </div>
+    <div class="joinery-card">
+      <div class="joinery-icon">👔</div>
+      <div class="joinery-title">Wardrobes & Closet Systems</div>
+      <div class="joinery-desc">Walk-in closets, sliding door wardrobes, and modular closet systems with precision-engineered components.</div>
+    </div>
+    <div class="joinery-card">
+      <div class="joinery-icon">🛁</div>
+      <div class="joinery-title">Vanity Units</div>
+      <div class="joinery-desc">Bathroom vanity units and furniture with moisture-resistant materials and precise component tolerancing.</div>
+    </div>
+    <div class="joinery-card">
+      <div class="joinery-icon">📺</div>
+      <div class="joinery-title">TV Units & Entertainment</div>
+      <div class="joinery-desc">Custom TV units, media walls, and entertainment cabinets designed and fabricated to client specifications.</div>
+    </div>
+    <div class="joinery-card">
+      <div class="joinery-icon">🏠</div>
+      <div class="joinery-title">Wall Cladding & Panelling</div>
+      <div class="joinery-desc">Decorative wall cladding, feature panels, and architectural millwork for residential and commercial interiors.</div>
+    </div>
+    <div class="joinery-card">
+      <div class="joinery-icon">🪑</div>
+      <div class="joinery-title">Custom Furniture</div>
+      <div class="joinery-desc">Bespoke furniture pieces and custom joinery solutions tailored to unique architectural requirements.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Let's Work Together</h2>
+  <div class="section-line"></div>
+  <div class="contact-grid fade-in">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Phone (Qatar)</div>
+          <div class="contact-val">+974 310 78585</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val">+92 334 9847676</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val"><a href="mailto:darwesh984@gmail.com">darwesh984@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val"><a href="https://www.linkedin.com/in/darwesh-gul" target="_blank">linkedin.com/in/darwesh-gul</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-val">Barkat Al Awamir, Qatar<br/><span style="font-size:12px;color:var(--text-light)">Company Visa · Pakistani National</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-side">
+      <div class="form-title">Send a Message</div>
+      <div class="form-group">
+        <input type="text" placeholder="Your Name" id="f-name"/>
+      </div>
+      <div class="form-group">
+        <input type="email" placeholder="Your Email" id="f-email"/>
+      </div>
+      <div class="form-group">
+        <input type="text" placeholder="Subject" id="f-subject"/>
+      </div>
+      <div class="form-group">
+        <textarea placeholder="Your message..." id="f-msg"></textarea>
+      </div>
+      <button class="form-submit" onclick="sendEmail()">Send Message</button>
+      <p class="form-note">Or email directly: darwesh984@gmail.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Darwesh Gul</div>
+  <div class="footer-copy">CNC Programmer · Draftsman · Qatar</div>
+  <div class="footer-copy">© 2026 All rights reserved</div>
+</footer>
+
+<script>
+  // Experience tabs
+  function showExp(index, el) {
+    document.querySelectorAll('.exp-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.exp-nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('exp-' + index).classList.add('active');
+    el.classList.add('active');
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Email form
+  function sendEmail() {
+    const name = document.getElementById('f-name').value;
+    const email = document.getElementById('f-email').value;
+    const subject = document.getElementById('f-subject').value;
+    const msg = document.getElementById('f-msg').value;
+    if (!name || !email || !msg) { alert('Please fill in all fields.'); return; }
+    const mailto = `mailto:darwesh984@gmail.com?subject=${encodeURIComponent(subject || 'Portfolio Enquiry')}&body=${encodeURIComponent('From: ' + name + '\nEmail: ' + email + '\n\n' + msg)}`;
+    window.location.href = mailto;
+  }
+</script>
+</body>
+</html>
